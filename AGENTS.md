@@ -28,3 +28,7 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- Brand chrome (logo, header, footer, loader) lives in src/components/brand and wraps <Outlet /> in __root.tsx — one place to change the brand.
+- The app always renders in dark mode (`dark` class on <html>); brand colors are tokens in the .dark block of src/styles.css.
