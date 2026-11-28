@@ -12,10 +12,15 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
 import { Route as AuthRouteImport } from './routes/auth'
+import { Route as PricingRouteImport } from './routes/pricing'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
+import { Route as AuthenticatedCheckerRouteImport } from './routes/_authenticated/checker'
 import { Route as AuthenticatedCreditsRouteImport } from './routes/_authenticated/credits'
 import { Route as AuthenticatedDashboardRouteImport } from './routes/_authenticated/dashboard'
+import { Route as AuthenticatedEnhancerRouteImport } from './routes/_authenticated/enhancer'
+import { Route as AuthenticatedPostRouteImport } from './routes/_authenticated/post'
 import { Route as AuthenticatedSettingsRouteImport } from './routes/_authenticated/settings'
+import { Route as AuthenticatedTiktokHdRouteImport } from './routes/_authenticated/tiktok-hd'
 import { Route as AuthenticatedVideosRouteImport } from './routes/_authenticated/videos'
 
 const IndexRoute = IndexRouteImport.update({
@@ -32,10 +37,20 @@ const AuthRoute = AuthRouteImport.update({
   path: '/auth',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PricingRoute = PricingRouteImport.update({
+  id: '/pricing',
+  path: '/pricing',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ResetPasswordRoute = ResetPasswordRouteImport.update({
   id: '/reset-password',
   path: '/reset-password',
   getParentRoute: () => rootRouteImport,
+} as any)
+const AuthenticatedCheckerRoute = AuthenticatedCheckerRouteImport.update({
+  id: '/checker',
+  path: '/checker',
+  getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
 const AuthenticatedCreditsRoute = AuthenticatedCreditsRouteImport.update({
   id: '/credits',
@@ -47,9 +62,24 @@ const AuthenticatedDashboardRoute = AuthenticatedDashboardRouteImport.update({
   path: '/dashboard',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const AuthenticatedEnhancerRoute = AuthenticatedEnhancerRouteImport.update({
+  id: '/enhancer',
+  path: '/enhancer',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedPostRoute = AuthenticatedPostRouteImport.update({
+  id: '/post',
+  path: '/post',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
 const AuthenticatedSettingsRoute = AuthenticatedSettingsRouteImport.update({
   id: '/settings',
   path: '/settings',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedTiktokHdRoute = AuthenticatedTiktokHdRouteImport.update({
+  id: '/tiktok-hd',
+  path: '/tiktok-hd',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
 const AuthenticatedVideosRoute = AuthenticatedVideosRouteImport.update({
@@ -61,19 +91,29 @@ const AuthenticatedVideosRoute = AuthenticatedVideosRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
+  '/pricing': typeof PricingRoute
   '/reset-password': typeof ResetPasswordRoute
+  '/checker': typeof AuthenticatedCheckerRoute
   '/credits': typeof AuthenticatedCreditsRoute
   '/dashboard': typeof AuthenticatedDashboardRoute
+  '/enhancer': typeof AuthenticatedEnhancerRoute
+  '/post': typeof AuthenticatedPostRoute
   '/settings': typeof AuthenticatedSettingsRoute
+  '/tiktok-hd': typeof AuthenticatedTiktokHdRoute
   '/videos': typeof AuthenticatedVideosRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
+  '/pricing': typeof PricingRoute
   '/reset-password': typeof ResetPasswordRoute
+  '/checker': typeof AuthenticatedCheckerRoute
   '/credits': typeof AuthenticatedCreditsRoute
   '/dashboard': typeof AuthenticatedDashboardRoute
+  '/enhancer': typeof AuthenticatedEnhancerRoute
+  '/post': typeof AuthenticatedPostRoute
   '/settings': typeof AuthenticatedSettingsRoute
+  '/tiktok-hd': typeof AuthenticatedTiktokHdRoute
   '/videos': typeof AuthenticatedVideosRoute
 }
 export interface FileRoutesById {
@@ -81,10 +121,15 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
   '/auth': typeof AuthRoute
+  '/pricing': typeof PricingRoute
   '/reset-password': typeof ResetPasswordRoute
+  '/_authenticated/checker': typeof AuthenticatedCheckerRoute
   '/_authenticated/credits': typeof AuthenticatedCreditsRoute
   '/_authenticated/dashboard': typeof AuthenticatedDashboardRoute
+  '/_authenticated/enhancer': typeof AuthenticatedEnhancerRoute
+  '/_authenticated/post': typeof AuthenticatedPostRoute
   '/_authenticated/settings': typeof AuthenticatedSettingsRoute
+  '/_authenticated/tiktok-hd': typeof AuthenticatedTiktokHdRoute
   '/_authenticated/videos': typeof AuthenticatedVideosRoute
 }
 export interface FileRouteTypes {
@@ -92,29 +137,44 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/auth'
+    | '/pricing'
     | '/reset-password'
+    | '/checker'
     | '/credits'
     | '/dashboard'
+    | '/enhancer'
+    | '/post'
     | '/settings'
+    | '/tiktok-hd'
     | '/videos'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/auth'
+    | '/pricing'
     | '/reset-password'
+    | '/checker'
     | '/credits'
     | '/dashboard'
+    | '/enhancer'
+    | '/post'
     | '/settings'
+    | '/tiktok-hd'
     | '/videos'
   id:
     | '__root__'
     | '/'
     | '/_authenticated'
     | '/auth'
+    | '/pricing'
     | '/reset-password'
+    | '/_authenticated/checker'
     | '/_authenticated/credits'
     | '/_authenticated/dashboard'
+    | '/_authenticated/enhancer'
+    | '/_authenticated/post'
     | '/_authenticated/settings'
+    | '/_authenticated/tiktok-hd'
     | '/_authenticated/videos'
   fileRoutesById: FileRoutesById
 }
@@ -122,6 +182,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
   AuthRoute: typeof AuthRoute
+  PricingRoute: typeof PricingRoute
   ResetPasswordRoute: typeof ResetPasswordRoute
 }
 
@@ -148,12 +209,26 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/pricing': {
+      id: '/pricing'
+      path: '/pricing'
+      fullPath: '/pricing'
+      preLoaderRoute: typeof PricingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/reset-password': {
       id: '/reset-password'
       path: '/reset-password'
       fullPath: '/reset-password'
       preLoaderRoute: typeof ResetPasswordRouteImport
       parentRoute: typeof rootRouteImport
+    }
+    '/_authenticated/checker': {
+      id: '/_authenticated/checker'
+      path: '/checker'
+      fullPath: '/checker'
+      preLoaderRoute: typeof AuthenticatedCheckerRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
     }
     '/_authenticated/credits': {
       id: '/_authenticated/credits'
@@ -169,11 +244,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedDashboardRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/enhancer': {
+      id: '/_authenticated/enhancer'
+      path: '/enhancer'
+      fullPath: '/enhancer'
+      preLoaderRoute: typeof AuthenticatedEnhancerRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/post': {
+      id: '/_authenticated/post'
+      path: '/post'
+      fullPath: '/post'
+      preLoaderRoute: typeof AuthenticatedPostRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/settings': {
       id: '/_authenticated/settings'
       path: '/settings'
       fullPath: '/settings'
       preLoaderRoute: typeof AuthenticatedSettingsRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/tiktok-hd': {
+      id: '/_authenticated/tiktok-hd'
+      path: '/tiktok-hd'
+      fullPath: '/tiktok-hd'
+      preLoaderRoute: typeof AuthenticatedTiktokHdRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
     '/_authenticated/videos': {
@@ -187,16 +283,24 @@ declare module '@tanstack/react-router' {
 }
 
 interface AuthenticatedRouteRouteChildren {
+  AuthenticatedCheckerRoute: typeof AuthenticatedCheckerRoute
   AuthenticatedCreditsRoute: typeof AuthenticatedCreditsRoute
   AuthenticatedDashboardRoute: typeof AuthenticatedDashboardRoute
+  AuthenticatedEnhancerRoute: typeof AuthenticatedEnhancerRoute
+  AuthenticatedPostRoute: typeof AuthenticatedPostRoute
   AuthenticatedSettingsRoute: typeof AuthenticatedSettingsRoute
+  AuthenticatedTiktokHdRoute: typeof AuthenticatedTiktokHdRoute
   AuthenticatedVideosRoute: typeof AuthenticatedVideosRoute
 }
 
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
+  AuthenticatedCheckerRoute: AuthenticatedCheckerRoute,
   AuthenticatedCreditsRoute: AuthenticatedCreditsRoute,
   AuthenticatedDashboardRoute: AuthenticatedDashboardRoute,
+  AuthenticatedEnhancerRoute: AuthenticatedEnhancerRoute,
+  AuthenticatedPostRoute: AuthenticatedPostRoute,
   AuthenticatedSettingsRoute: AuthenticatedSettingsRoute,
+  AuthenticatedTiktokHdRoute: AuthenticatedTiktokHdRoute,
   AuthenticatedVideosRoute: AuthenticatedVideosRoute,
 }
 
@@ -207,6 +311,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
   AuthRoute: AuthRoute,
+  PricingRoute: PricingRoute,
   ResetPasswordRoute: ResetPasswordRoute,
 }
 export const routeTree = rootRouteImport
