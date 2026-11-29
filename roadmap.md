@@ -4,6 +4,8 @@
 - [x] Real trial wallet and transaction history.
 - [x] Tool pages and social export preparation.
 - [ ] External FFmpeg/FFprobe worker, processing, comparison, cancellation (requires hosted processing service).
-- [ ] Configurable subscriptions, payments, credit packs (requires merchant pricing and payment provider).
+- [x] Change trial grants to 30 credits and processing rates to 4K 10, HD 6, 60 fps 6, 120 fps 8.
+- [x] Rebuild pricing with Premium, Plus, and Credits tabs and checkout summaries using the supplied references.
+- [ ] Enable Paddle, create the referenced products, and connect checkout (blocked: built-in payments require a paid Lovable plan).
 - [ ] Protected admin controls and audit logs.
 - [ ] Full security and production verification, including recovery-email delivery (preview workflows tested).

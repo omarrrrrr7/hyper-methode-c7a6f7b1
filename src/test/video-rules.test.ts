@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { availableCredits, MAX_UPLOAD_BYTES, validateVideoFile } from '@/lib/video-rules';
-import { aspectRatio, browserVideoRecommendations, TOOL_CREDIT_COSTS } from '@/lib/tool-rules';
+import { availableCredits, MAX_UPLOAD_BYTES, TRIAL_CREDITS, validateVideoFile } from '@/lib/video-rules';
+import { aspectRatio, browserVideoRecommendations, PROCESSING_CREDIT_COSTS, processingCreditEstimate } from '@/lib/tool-rules';
 
 describe('Video upload rules', () => {
   it('accepts an MP4 at exactly 100 MB', () => {
@@ -13,9 +13,13 @@ describe('Video upload rules', () => {
 });
 
 describe('Trial wallet rules', () => {
-  const wallet = { trial_balance: 100, purchased_balance: 20, subscription_balance: 30 };
-  it('includes 100 trial credits before the trial ends', () => {
-    expect(availableCredits(wallet, '2026-11-29T00:00:00Z', Date.parse('2026-11-28T00:00:00Z'))).toBe(150);
+  const wallet = { trial_balance: TRIAL_CREDITS, purchased_balance: 20, subscription_balance: 30 };
+  it('grants exactly 30 trial credits', () => {
+    expect(TRIAL_CREDITS).toBe(30);
+  });
+
+  it('includes 30 trial credits before the trial ends', () => {
+    expect(availableCredits(wallet, '2026-11-29T00:00:00Z', Date.parse('2026-11-28T00:00:00Z'))).toBe(80);
   });
 
   it('excludes trial credits after expiry while preserving paid balances', () => {
@@ -24,8 +28,28 @@ describe('Trial wallet rules', () => {
 });
 
 describe('Tool credit costs', () => {
-  it('uses the brief’s configured processing estimates', () => {
-    expect(TOOL_CREDIT_COSTS).toEqual({ checker: 2, basicOptimization: 10, tiktokHd: 15, advancedEnhancement: 30, aiEnhancement: 50 });
+  it('charges 10 credits for 4K', () => {
+    expect(PROCESSING_CREDIT_COSTS.fourK).toBe(10);
+    expect(processingCreditEstimate('4K', 'Original FPS')).toBe(10);
+  });
+
+  it('charges 6 credits for HD', () => {
+    expect(PROCESSING_CREDIT_COSTS.hd).toBe(6);
+    expect(processingCreditEstimate('HD', 'Original FPS')).toBe(6);
+  });
+
+  it('charges 6 credits for 60 fps', () => {
+    expect(PROCESSING_CREDIT_COSTS.fps60).toBe(6);
+    expect(processingCreditEstimate('Original', '60 FPS')).toBe(6);
+  });
+
+  it('charges 8 credits for 120 fps', () => {
+    expect(PROCESSING_CREDIT_COSTS.fps120).toBe(8);
+    expect(processingCreditEstimate('Original', '120 FPS')).toBe(8);
+  });
+
+  it('adds selected resolution and frame-rate charges', () => {
+    expect(processingCreditEstimate('4K', '120 FPS')).toBe(18);
   });
 });
 

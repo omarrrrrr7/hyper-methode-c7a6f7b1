@@ -2,6 +2,7 @@ import { createFileRoute, Link } from '@tanstack/react-router';
 import { ArrowRight, Check, Film, ScanLine, SlidersHorizontal, WandSparkles } from 'lucide-react';
 import { LogoMark } from '../components/brand/Logo';
 import { Button } from '@/components/ui/button';
+import { TRIAL_CREDITS } from '@/lib/video-rules';
 
 export const Route = createFileRoute('/')({
   head: () => ({ meta: [
@@ -24,7 +25,7 @@ const tools = [
 
 const faqs = [
   { q: 'Which files can I upload?', a: 'Your private library accepts MP4 and MOV files up to 100 MB each.' },
-  { q: 'What does the free trial include?', a: 'New eligible accounts receive seven days and 100 trial credits, with private uploads and basic browser inspection.' },
+  { q: 'What does the free trial include?', a: `New eligible accounts receive seven days and ${TRIAL_CREDITS} trial credits, with private uploads and basic browser inspection.` },
   { q: 'Can HYPER METHODE prevent social platform compression?', a: 'No. Export settings can improve compatibility, but no tool can guarantee unchanged quality after a platform processes your upload.' },
   { q: 'Is full video processing available?', a: 'Not yet. Processed exports require an external FFmpeg service. The interface clearly marks unavailable processing and never deducts credits for it.' },
 ];
@@ -39,7 +40,7 @@ function Index() {
           <h1 className="mt-8 max-w-3xl font-display text-4xl font-extrabold leading-[1.12] sm:text-6xl">Share the quality <span className="text-gradient">you created.</span></h1>
           <p className="mt-6 max-w-xl text-base leading-7 text-muted-foreground">Prepare, optimize, and enhance your videos with precision. Get more control over your video quality before sharing it with the world.</p>
           <div className="mt-9 flex flex-wrap gap-3"><Button asChild size="lg"><Link to="/auth">Start free <ArrowRight /></Link></Button><Button asChild size="lg" variant="outline"><a href="#tools">Explore tools</a></Button></div>
-          <div className="mt-8 flex flex-wrap gap-x-6 gap-y-3 text-xs text-muted-foreground"><span className="flex items-center gap-2"><Check className="h-4 w-4 text-primary" />7-day trial</span><span className="flex items-center gap-2"><Check className="h-4 w-4 text-primary" />100 free credits</span><span className="flex items-center gap-2"><Check className="h-4 w-4 text-primary" />Private originals</span></div>
+          <div className="mt-8 flex flex-wrap gap-x-6 gap-y-3 text-xs text-muted-foreground"><span className="flex items-center gap-2"><Check className="h-4 w-4 text-primary" />7-day trial</span><span className="flex items-center gap-2"><Check className="h-4 w-4 text-primary" />{TRIAL_CREDITS} free credits</span><span className="flex items-center gap-2"><Check className="h-4 w-4 text-primary" />Private originals</span></div>
         </div>
         <div className="hero-console" aria-label="Video workspace preview">
           <div className="flex items-center justify-between border-b border-border px-5 py-4"><span className="section-label">ORIGINAL ANALYSIS</span><span className="h-2 w-2 rounded-full bg-primary shadow-glow" /></div>

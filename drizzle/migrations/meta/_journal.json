@@ -8,6 +8,13 @@
       "when": 1795795809452,
       "tag": "0000_platform_foundation",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1795910619630,
+      "tag": "0001_set_trial_credits_to_30",
+      "breakpoints": true
     }
   ]
 }

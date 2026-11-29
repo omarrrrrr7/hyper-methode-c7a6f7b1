@@ -7,7 +7,7 @@ import { Button } from '@/components/ui/button';
 import { supabase } from '@/integrations/supabase/client';
 import { workspaceQuery } from '@/lib/workspace-query';
 import { uploadVideo } from '@/lib/video-upload';
-import { aspectRatio, browserVideoRecommendations, TOOL_CREDIT_COSTS, type BrowserVideoMetadata } from '@/lib/tool-rules';
+import { aspectRatio, browserVideoRecommendations, processingCreditEstimate, TOOL_CREDIT_COSTS, type BrowserVideoMetadata, type OutputFrameRate, type OutputResolution } from '@/lib/tool-rules';
 
 type ToolMode = 'checker' | 'tiktok' | 'enhancer' | 'post';
 
@@ -28,7 +28,7 @@ const content = {
     eyebrow: 'PROFESSIONAL VIDEO ENHANCER',
     title: 'Preview your color direction.',
     description: 'Compare your original with live brightness, contrast, and saturation adjustments.',
-    cost: TOOL_CREDIT_COSTS.advancedEnhancement,
+    cost: TOOL_CREDIT_COSTS.tiktokHd,
   },
   post: {
     eyebrow: 'SOCIAL POST STUDIO',
@@ -48,8 +48,8 @@ export function ToolWorkspace({ mode }: { mode: ToolMode }) {
   const [busy, setBusy] = useState(false);
   const [caption, setCaption] = useState('');
   const [platform, setPlatform] = useState('TikTok');
-  const [resolution, setResolution] = useState('1080 × 1920');
-  const [fps, setFps] = useState('Original FPS');
+  const [resolution, setResolution] = useState<OutputResolution>('HD');
+  const [fps, setFps] = useState<OutputFrameRate>('Original FPS');
   const [remux, setRemux] = useState(false);
   const [fastStart, setFastStart] = useState(true);
   const [brightness, setBrightness] = useState(100);
@@ -57,6 +57,7 @@ export function ToolWorkspace({ mode }: { mode: ToolMode }) {
   const [saturation, setSaturation] = useState(100);
   const selected = data.videos.find((video) => video.id === selectedId);
   const copy = content[mode];
+  const processingCost = processingCreditEstimate(resolution, fps);
 
   async function openVideo(storageKey: string, download = false) {
     const result = await supabase.storage.from('videos').createSignedUrl(storageKey, 300, download ? { download: true } : {});
@@ -130,7 +131,7 @@ export function ToolWorkspace({ mode }: { mode: ToolMode }) {
           <p className="mt-3 text-sm leading-6 text-muted-foreground">{copy.description}</p>
         </div>
         <div className="rounded-full border border-border px-4 py-2 text-xs text-muted-foreground">
-          {copy.cost === 0 ? 'No processing charge' : `${copy.cost} credits when full processing is connected`}
+          {copy.cost === 0 ? 'No processing charge' : `${mode === 'tiktok' || mode === 'enhancer' ? processingCost : copy.cost} credits when full processing is connected`}
         </div>
       </div>
 
@@ -189,18 +190,22 @@ export function ToolWorkspace({ mode }: { mode: ToolMode }) {
             <Settings2 className="h-6 w-6 text-primary" />
             <h2 className="mt-5 font-semibold">Export preset</h2>
             <div className="mt-5 space-y-4 text-sm">
-              <label className="block">Resolution<select className="platform-input mt-2" value={resolution} onChange={(event) => setResolution(event.target.value)}><option>1080 × 1920</option><option>720 × 1280</option><option>Original</option></select></label>
-              <label className="block">Frame rate<select className="platform-input mt-2" value={fps} onChange={(event) => setFps(event.target.value)}><option>Original FPS</option><option>30 FPS</option><option>60 FPS</option></select></label>
+              <label className="block">Resolution<select className="platform-input mt-2" value={resolution} onChange={(event) => setResolution(event.target.value as OutputResolution)}><option value="HD">HD · 1080 × 1920</option><option value="4K">4K · 2160 × 3840</option><option value="Original">Original</option></select></label>
+              <label className="block">Frame rate<select className="platform-input mt-2" value={fps} onChange={(event) => setFps(event.target.value as OutputFrameRate)}><option>Original FPS</option><option>30 FPS</option><option>60 FPS</option><option>120 FPS</option></select></label>
               <MetaRow label="Video codec" value="H.264" /><MetaRow label="Audio codec" value="AAC" /><MetaRow label="Aspect ratio" value="9:16 vertical" />
               <label className="flex items-center gap-3"><input type="checkbox" checked={remux} onChange={(event) => setRemux(event.target.checked)} />Stream copy when compatible</label>
               <label className="flex items-center gap-3"><input type="checkbox" checked={fastStart} onChange={(event) => setFastStart(event.target.checked)} />Fast-start MP4</label>
             </div>
-            <ProcessingNotice cost={TOOL_CREDIT_COSTS.tiktokHd} />
+            <ProcessingNotice cost={processingCost} />
           </>}
 
           {mode === 'enhancer' && <>
             <WandSparkles className="h-6 w-6 text-primary" />
             <h2 className="mt-5 font-semibold">Live color preview</h2>
+            <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
+              <label className="block text-sm">Resolution<select className="platform-input mt-2" value={resolution} onChange={(event) => setResolution(event.target.value as OutputResolution)}><option value="HD">HD</option><option value="4K">4K</option><option value="Original">Original</option></select></label>
+              <label className="block text-sm">Frame rate<select className="platform-input mt-2" value={fps} onChange={(event) => setFps(event.target.value as OutputFrameRate)}><option>Original FPS</option><option>30 FPS</option><option>60 FPS</option><option>120 FPS</option></select></label>
+            </div>
             <div className="mt-6 space-y-5">
               <Slider label="Brightness" value={brightness} onChange={setBrightness} />
               <Slider label="Contrast" value={contrast} onChange={setContrast} />
@@ -208,7 +213,7 @@ export function ToolWorkspace({ mode }: { mode: ToolMode }) {
             </div>
             <Button variant="outline" className="mt-5 w-full" onClick={() => { setBrightness(100); setContrast(100); setSaturation(100); }}>Reset adjustments</Button>
             <p className="mt-5 text-xs leading-5 text-muted-foreground">This is a visual browser preview, not a processed file. Upscaling, denoising, sharpening, frame conversion, and AI enhancement remain disabled until a real processing service is connected.</p>
-            <ProcessingNotice cost={TOOL_CREDIT_COSTS.advancedEnhancement} />
+            <ProcessingNotice cost={processingCost} />
           </>}
 
           {mode === 'post' && <>
