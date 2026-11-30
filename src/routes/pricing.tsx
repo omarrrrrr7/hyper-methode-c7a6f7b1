@@ -1,6 +1,10 @@
 import { useState } from 'react';
-import { createFileRoute, Link } from '@tanstack/react-router';
-import { Check, Coins, LockKeyhole, Plus, Zap } from 'lucide-react';
+import { createFileRoute, Link, useNavigate } from '@tanstack/react-router';
+import { useServerFn } from '@tanstack/react-start';
+import { toast } from 'sonner';
+import { createCheckout } from '@/lib/billing.functions';
+import type { CheckoutPlan } from '@/lib/billing-plans';
+import { Check, Coins, LoaderCircle, LockKeyhole, Plus, Zap } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { TRIAL_CREDITS } from '@/lib/video-rules';
 import { PROCESSING_CREDIT_COSTS } from '@/lib/tool-rules';
@@ -52,6 +56,22 @@ function Pricing() {
   const [creditAmount, setCreditAmount] = useState(10);
   const selectedPlan = tab === 'credits' ? null : plans[tab].find((plan) => plan.id === selectedPlans[tab]) ?? plans[tab][0];
   const credits = creditAmount * 20;
+  const startCheckout = useServerFn(createCheckout);
+  const navigate = useNavigate();
+  const [busy, setBusy] = useState(false);
+  async function checkout() {
+    const plan = (tab === 'credits' ? 'credits' : `${tab}_${selectedPlan?.id}`) as CheckoutPlan;
+    setBusy(true);
+    try {
+      const { url } = await startCheckout({ data: tab === 'credits' ? { plan, dollars: creditAmount } : { plan } });
+      window.location.href = url;
+    } catch (error) {
+      const message = error instanceof Error ? error.message : '';
+      if (/unauthori|sign in|auth/i.test(message)) { toast.info('Sign in to continue to checkout.'); void navigate({ to: '/auth' }); }
+      else toast.error('Checkout could not be started. Please try again.');
+      setBusy(false);
+    }
+  }
 
   return <div className="mx-auto max-w-7xl px-6 py-16 lg:py-20">
     <div className="flex flex-col justify-between gap-6 border-b border-border pb-8 md:flex-row md:items-end">
@@ -106,8 +126,8 @@ function Pricing() {
         <p className="section-label text-muted-foreground">SUMMARY</p>
         <div className="mt-7 space-y-5 text-sm"><div className="flex justify-between gap-4"><span className="text-muted-foreground">Plan</span><strong className="text-right">{tab === 'credits' ? 'HYPER Credits' : `HYPER ${tab === 'premium' ? 'Premium' : 'Plus'} · ${selectedPlan?.label}`}</strong></div><div className="flex justify-between gap-4"><span className="text-muted-foreground">{tab === 'credits' ? 'Credits' : 'Then'}</span><strong className="text-right">{tab === 'credits' ? credits : selectedPlan?.renewal}</strong></div>{tab === 'credits' && <div className="flex justify-between gap-4"><span className="text-muted-foreground">Expires</span><strong>Never</strong></div>}</div>
         <div className="mt-8 flex items-end justify-between gap-4 border-t border-border pt-7"><span className="text-sm font-semibold">Due today</span><strong className="font-display text-4xl font-extrabold">{tab === 'credits' ? `$${creditAmount}` : selectedPlan?.id === 'quarterly' ? (tab === 'premium' ? '$24.99' : '$12.49') : selectedPlan?.price}</strong></div>
-        <Button className="mt-8 w-full" size="lg" disabled><LockKeyhole />Checkout not connected</Button>
-        <p className="mt-4 text-center text-xs leading-5 text-muted-foreground">No payment is collected yet. Paddle checkout will open after the products are configured.</p>
+        <Button className="mt-8 w-full" size="lg" disabled={busy} onClick={() => void checkout()}>{busy ? <LoaderCircle className="animate-spin" /> : <LockKeyhole />}{busy ? 'Opening checkout…' : 'Continue to secure checkout'}</Button>
+        <p className="mt-4 text-center text-xs leading-5 text-muted-foreground">Secure payment by Stripe. {tab === 'credits' ? 'Credits are added as soon as payment completes.' : selectedPlan?.id === 'lifetime' ? 'One payment, no renewal.' : 'Cancel anytime from your credit wallet.'}</p>
       </aside>
     </div>
 

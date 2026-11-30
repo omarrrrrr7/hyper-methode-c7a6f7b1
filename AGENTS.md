@@ -32,3 +32,4 @@ use the editor.
 ## Project rules
 - Brand chrome (logo, header, footer, loader) lives in src/components/brand and wraps <Outlet /> in __root.tsx — one place to change the brand.
 - The app always renders in dark mode (`dark` class on <html>); brand colors are tokens in the .dark block of src/styles.css.
+- Payments use the user's own Stripe account (BYOK); price IDs live in src/lib/billing-plans.ts and credits are granted once per checkout via the record_checkout DB function.

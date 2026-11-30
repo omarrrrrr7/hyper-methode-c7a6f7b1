@@ -6,6 +6,7 @@
 - [ ] External FFmpeg/FFprobe worker, processing, comparison, cancellation (requires hosted processing service).
 - [x] Change trial grants to 30 credits and processing rates to 4K 10, HD 6, 60 fps 6, 120 fps 8.
 - [x] Rebuild pricing with Premium, Plus, and Credits tabs and checkout summaries using the supplied references.
-- [ ] Enable Paddle, create the referenced products, and connect checkout (blocked: built-in payments require a paid Lovable plan).
+- [x] Stripe (own account) products and checkout for Premium, Plus, and Credits.
+- [ ] Automatic weekly Plus credits on renewal (needs a Stripe webhook).
 - [ ] Protected admin controls and audit logs.
 - [ ] Full security and production verification, including recovery-email delivery (preview workflows tested).
