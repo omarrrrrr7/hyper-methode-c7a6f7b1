@@ -19,3 +19,15 @@ export function creditsForCheckout(plan: CheckoutPlan, dollars: number): { credi
   if (CHECKOUT_PLANS[plan].tier === 'plus') return { credits: PLUS_WEEKLY_CREDITS, bucket: 'subscription' };
   return { credits: 0, bucket: 'purchased' };
 }
+
+export function checkoutPlanForPrice(priceId: string): CheckoutPlan | null {
+  const entry = Object.entries(CHECKOUT_PLANS).find(([, plan]) => plan.price === priceId);
+  return entry?.[0] as CheckoutPlan | undefined ?? null;
+}
+
+/** Monday in UTC is the idempotency key for the once-per-week Plus grant. */
+export function plusWeekStart(date: Date): string {
+  const monday = new Date(Date.UTC(date.getUTCFullYear(), date.getUTCMonth(), date.getUTCDate()));
+  monday.setUTCDate(monday.getUTCDate() - ((monday.getUTCDay() + 6) % 7));
+  return monday.toISOString().slice(0, 10);
+}

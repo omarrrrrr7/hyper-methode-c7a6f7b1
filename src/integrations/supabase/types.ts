@@ -79,21 +79,33 @@ export type Database = {
         Row: {
           created_at: string
           credits: number
+          credits_revoked: number
           plan: string
+          refunded_at: string | null
+          status: string
+          stripe_payment_intent: string | null
           stripe_session_id: string
           user_id: string
         }
         Insert: {
           created_at?: string
           credits?: number
+          credits_revoked?: number
           plan: string
+          refunded_at?: string | null
+          status?: string
+          stripe_payment_intent?: string | null
           stripe_session_id: string
           user_id: string
         }
         Update: {
           created_at?: string
           credits?: number
+          credits_revoked?: number
           plan?: string
+          refunded_at?: string | null
+          status?: string
+          stripe_payment_intent?: string | null
           stripe_session_id?: string
           user_id?: string
         }
@@ -103,6 +115,84 @@ export type Database = {
             columns: ["user_id"]
             isOneToOne: false
             referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      processing_jobs: {
+        Row: {
+          completed_at: string | null
+          created_at: string
+          credit_cost: number
+          credits_refunded: boolean
+          error_message: string | null
+          frame_rate: string
+          id: string
+          output_storage_key: string | null
+          provider: string
+          provider_job_id: string | null
+          purchased_used: number
+          resolution: string
+          status: string
+          subscription_used: number
+          trial_used: number
+          updated_at: string
+          user_id: string
+          video_id: string
+        }
+        Insert: {
+          completed_at?: string | null
+          created_at?: string
+          credit_cost: number
+          credits_refunded?: boolean
+          error_message?: string | null
+          frame_rate: string
+          id?: string
+          output_storage_key?: string | null
+          provider?: string
+          provider_job_id?: string | null
+          purchased_used?: number
+          resolution: string
+          status?: string
+          subscription_used?: number
+          trial_used?: number
+          updated_at?: string
+          user_id: string
+          video_id: string
+        }
+        Update: {
+          completed_at?: string | null
+          created_at?: string
+          credit_cost?: number
+          credits_refunded?: boolean
+          error_message?: string | null
+          frame_rate?: string
+          id?: string
+          output_storage_key?: string | null
+          provider?: string
+          provider_job_id?: string | null
+          purchased_used?: number
+          resolution?: string
+          status?: string
+          subscription_used?: number
+          trial_used?: number
+          updated_at?: string
+          user_id?: string
+          video_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "processing_jobs_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "processing_jobs_video_id_fkey"
+            columns: ["video_id"]
+            isOneToOne: false
+            referencedRelation: "videos"
             referencedColumns: ["id"]
           },
         ]
@@ -130,6 +220,71 @@ export type Database = {
           trial_end?: string
         }
         Relationships: []
+      }
+      stripe_events: {
+        Row: {
+          event_id: string
+          event_type: string
+          processed_at: string
+        }
+        Insert: {
+          event_id: string
+          event_type: string
+          processed_at?: string
+        }
+        Update: {
+          event_id?: string
+          event_type?: string
+          processed_at?: string
+        }
+        Relationships: []
+      }
+      subscriptions: {
+        Row: {
+          cancel_at_period_end: boolean
+          created_at: string
+          current_period_end: string | null
+          id: string
+          plan: string
+          status: string
+          stripe_customer_id: string
+          stripe_subscription_id: string
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          cancel_at_period_end?: boolean
+          created_at?: string
+          current_period_end?: string | null
+          id?: string
+          plan: string
+          status: string
+          stripe_customer_id: string
+          stripe_subscription_id: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          cancel_at_period_end?: boolean
+          created_at?: string
+          current_period_end?: string | null
+          id?: string
+          plan?: string
+          status?: string
+          stripe_customer_id?: string
+          stripe_subscription_id?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "subscriptions_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       videos: {
         Row: {
@@ -183,6 +338,22 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      complete_processing_job: {
+        Args: { _job: string; _output_key: string }
+        Returns: boolean
+      }
+      create_processing_job: {
+        Args: { _frame_rate: string; _resolution: string; _video: string }
+        Returns: string
+      }
+      fail_processing_job: {
+        Args: { _error: string; _job: string }
+        Returns: boolean
+      }
+      grant_plus_weekly: {
+        Args: { _user: string; _week_start: string }
+        Returns: boolean
+      }
       record_checkout: {
         Args: {
           _bucket: string
@@ -193,6 +364,7 @@ export type Database = {
         }
         Returns: boolean
       }
+      refund_payment: { Args: { _payment_intent: string }; Returns: boolean }
     }
     Enums: {
       [_ in never]: never

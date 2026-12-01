@@ -22,6 +22,9 @@ import { Route as AuthenticatedPostRouteImport } from './routes/_authenticated/p
 import { Route as AuthenticatedSettingsRouteImport } from './routes/_authenticated/settings'
 import { Route as AuthenticatedTiktokHdRouteImport } from './routes/_authenticated/tiktok-hd'
 import { Route as AuthenticatedVideosRouteImport } from './routes/_authenticated/videos'
+import { Route as ApiPublicJobsPlusWeeklyCreditsRouteImport } from './routes/api/public/jobs/plus-weekly-credits'
+import { Route as ApiPublicProcessingReplicateRouteImport } from './routes/api/public/processing/replicate'
+import { Route as ApiPublicWebhooksStripeRouteImport } from './routes/api/public/webhooks/stripe'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -87,6 +90,23 @@ const AuthenticatedVideosRoute = AuthenticatedVideosRouteImport.update({
   path: '/videos',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const ApiPublicJobsPlusWeeklyCreditsRoute =
+  ApiPublicJobsPlusWeeklyCreditsRouteImport.update({
+    id: '/api/public/jobs/plus-weekly-credits',
+    path: '/api/public/jobs/plus-weekly-credits',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ApiPublicProcessingReplicateRoute =
+  ApiPublicProcessingReplicateRouteImport.update({
+    id: '/api/public/processing/replicate',
+    path: '/api/public/processing/replicate',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ApiPublicWebhooksStripeRoute = ApiPublicWebhooksStripeRouteImport.update({
+  id: '/api/public/webhooks/stripe',
+  path: '/api/public/webhooks/stripe',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -101,6 +121,9 @@ export interface FileRoutesByFullPath {
   '/settings': typeof AuthenticatedSettingsRoute
   '/tiktok-hd': typeof AuthenticatedTiktokHdRoute
   '/videos': typeof AuthenticatedVideosRoute
+  '/api/public/jobs/plus-weekly-credits': typeof ApiPublicJobsPlusWeeklyCreditsRoute
+  '/api/public/processing/replicate': typeof ApiPublicProcessingReplicateRoute
+  '/api/public/webhooks/stripe': typeof ApiPublicWebhooksStripeRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -115,6 +138,9 @@ export interface FileRoutesByTo {
   '/settings': typeof AuthenticatedSettingsRoute
   '/tiktok-hd': typeof AuthenticatedTiktokHdRoute
   '/videos': typeof AuthenticatedVideosRoute
+  '/api/public/jobs/plus-weekly-credits': typeof ApiPublicJobsPlusWeeklyCreditsRoute
+  '/api/public/processing/replicate': typeof ApiPublicProcessingReplicateRoute
+  '/api/public/webhooks/stripe': typeof ApiPublicWebhooksStripeRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -131,6 +157,9 @@ export interface FileRoutesById {
   '/_authenticated/settings': typeof AuthenticatedSettingsRoute
   '/_authenticated/tiktok-hd': typeof AuthenticatedTiktokHdRoute
   '/_authenticated/videos': typeof AuthenticatedVideosRoute
+  '/api/public/jobs/plus-weekly-credits': typeof ApiPublicJobsPlusWeeklyCreditsRoute
+  '/api/public/processing/replicate': typeof ApiPublicProcessingReplicateRoute
+  '/api/public/webhooks/stripe': typeof ApiPublicWebhooksStripeRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -147,6 +176,9 @@ export interface FileRouteTypes {
     | '/settings'
     | '/tiktok-hd'
     | '/videos'
+    | '/api/public/jobs/plus-weekly-credits'
+    | '/api/public/processing/replicate'
+    | '/api/public/webhooks/stripe'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -161,6 +193,9 @@ export interface FileRouteTypes {
     | '/settings'
     | '/tiktok-hd'
     | '/videos'
+    | '/api/public/jobs/plus-weekly-credits'
+    | '/api/public/processing/replicate'
+    | '/api/public/webhooks/stripe'
   id:
     | '__root__'
     | '/'
@@ -176,6 +211,9 @@ export interface FileRouteTypes {
     | '/_authenticated/settings'
     | '/_authenticated/tiktok-hd'
     | '/_authenticated/videos'
+    | '/api/public/jobs/plus-weekly-credits'
+    | '/api/public/processing/replicate'
+    | '/api/public/webhooks/stripe'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -184,6 +222,9 @@ export interface RootRouteChildren {
   AuthRoute: typeof AuthRoute
   PricingRoute: typeof PricingRoute
   ResetPasswordRoute: typeof ResetPasswordRoute
+  ApiPublicJobsPlusWeeklyCreditsRoute: typeof ApiPublicJobsPlusWeeklyCreditsRoute
+  ApiPublicProcessingReplicateRoute: typeof ApiPublicProcessingReplicateRoute
+  ApiPublicWebhooksStripeRoute: typeof ApiPublicWebhooksStripeRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -279,6 +320,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedVideosRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/api/public/jobs/plus-weekly-credits': {
+      id: '/api/public/jobs/plus-weekly-credits'
+      path: '/api/public/jobs/plus-weekly-credits'
+      fullPath: '/api/public/jobs/plus-weekly-credits'
+      preLoaderRoute: typeof ApiPublicJobsPlusWeeklyCreditsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/processing/replicate': {
+      id: '/api/public/processing/replicate'
+      path: '/api/public/processing/replicate'
+      fullPath: '/api/public/processing/replicate'
+      preLoaderRoute: typeof ApiPublicProcessingReplicateRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/webhooks/stripe': {
+      id: '/api/public/webhooks/stripe'
+      path: '/api/public/webhooks/stripe'
+      fullPath: '/api/public/webhooks/stripe'
+      preLoaderRoute: typeof ApiPublicWebhooksStripeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -313,6 +375,9 @@ const rootRouteChildren: RootRouteChildren = {
   AuthRoute: AuthRoute,
   PricingRoute: PricingRoute,
   ResetPasswordRoute: ResetPasswordRoute,
+  ApiPublicJobsPlusWeeklyCreditsRoute: ApiPublicJobsPlusWeeklyCreditsRoute,
+  ApiPublicProcessingReplicateRoute: ApiPublicProcessingReplicateRoute,
+  ApiPublicWebhooksStripeRoute: ApiPublicWebhooksStripeRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
