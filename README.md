@@ -1,14 +1,36 @@
-# Welcome to your Lovable project
+# HYPER METHODE
+
+Update the entire project branding.
+
+Official product name: HYPER METHODE
+
+Use “HYPER METHODE” consistently throughout the website, dashboard, browser title, loading screens, metadata, and footer.
+
+Brand identity:
+
+* Futuristic and premium.
+
+* Black and dark backgrounds.
+
+* Electric purple and white accents.
+
+* Bold, minimalist typography.
+
+* Custom HYPER METHODE logo.
+
+* Tagline: “VIDEO QUALITY. REDEFINED.”
+
+Do not use the name Zilem anywhere in the finished product. HYPER METHODE must have its own independent identity and design.
 
 This project was built with [Lovable](https://lovable.dev).
 
 ## Build with Lovable
 
-Open your project in the [Lovable editor](https://lovable.dev) and keep building.
+Continue developing this project in the [Lovable editor](https://lovable.dev/projects/2d1015f4-d46c-5c7c-a996-ef5c87f071c8).
 
 - **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: connect the project to GitHub and every change made in Lovable is committed straight to your repository.
-- **Full ownership**: this code is yours. Push to your repository and your changes sync back into Lovable, ready for your next prompt.
+- **Stay in sync**: every change made in Lovable is committed straight to this repository.
+- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
 
 ## Development
 
@@ -20,10 +42,3 @@ cd <repository-name>
 npm i
 npm run dev
 ```
-
-## Built with
-
-- TanStack Start
-- TypeScript
-- React
-- Tailwind CSS
