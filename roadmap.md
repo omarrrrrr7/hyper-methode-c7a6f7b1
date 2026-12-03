@@ -1,17 +1,16 @@
-# HYPER METHODE delivery
+# HYPER METHODE delivery (current brief: Polar sandbox, browser-only processing)
 
 ## Previously verified
-- [x] Connected accounts, profiles, reset request flow, and real dashboard.
-- [x] Private uploads, video library, and browser preview.
-- [x] Trial wallet: 7 days and 30 credits; processing rates 4K 10, HD 6, 60 fps 6, 120 fps 8.
-- [x] Premium, Plus, and Credits pricing and Stripe checkout foundation.
+- [x] Accounts, profiles, reset request flow, dashboard.
+- [x] Private uploads, video library, browser preview.
+- [x] Trial wallet: 7 days and 30 credits.
 
-## Current delivery
-- [ ] 1. External processing: upload, job creation, queued/processing/done/failed states, private result download, atomic debit and automatic failure refund. Choose and document the processing provider; live processing awaits its API credential and end-to-end verification.
-- [ ] 2. Stripe: 100 Plus credits once per weekly billing period, renewal/cancellation/payment-failure/refund webhooks, idempotent payment grants, and clear customer-portal setup errors.
-- [ ] 3. Admin: separate admin role, protected user/plan/balance list, credit adjustments, all jobs, payments and subscriptions, plus audit history.
-- [ ] 4. Account emails: verify password-recovery and confirmation delivery; configure branded delivery only if required.
-- [ ] 5. Final checks: fix build errors, review RLS on every table, test desktop and mobile, and list every remaining user-owned credential or provider setting.
-
-## Still externally constrained
-- [ ] Full production/security verification requires live provider credentials and delivery testing; preview-only checks are not production verification.
+## Current brief, in order
+- [ ] 1. Remove Stripe, Replicate, Shotstack code/secrets and all cloud 4K/120 fps claims.
+- [ ] 2. Polar payments (sandbox): plan config, checkout, signed webhook (order.paid, subscription.cycled/canceled/revoked, order.refunded), idempotency, weekly Plus credits, customer portal. Needs POLAR_ACCESS_TOKEN and POLAR_WEBHOOK_SECRET from user, plus sandbox product IDs.
+- [ ] 3. Browser video tool (ffmpeg.wasm single-thread): TikTok presets, pad/crop, before/after stats, limits, progress, cancel, preview, download.
+- [ ] 4. Plans and limits: free daily exports at 720p, Premium unlimited, Plus credit cost; server-side atomic count/deduct before download.
+- [ ] 5. Desktop app support: download page, device table (2 active), license token endpoint (24 h), version-check endpoint, API note.
+- [ ] 6. Admin panel: user_roles, users/plan/credits/devices, credit adjustments with log, payments/subscriptions/webhook events.
+- [ ] 7. Account emails: confirmation and recovery; sender domain guidance.
+- [ ] 8. Final check: build, RLS, no frontend secrets, desktop/mobile, webhook tests incl. duplicate and bad signature.
