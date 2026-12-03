@@ -1,16 +1,14 @@
 import { createFileRoute } from '@tanstack/react-router';
-import { ToolWorkspace } from '@/components/platform/Tools';
-import { workspaceQuery } from '@/lib/workspace-query';
+import { BrowserExporter } from '@/components/platform/BrowserExporter';
 
 export const Route = createFileRoute('/_authenticated/tiktok-hd')({
-  loader: ({ context }) => context.queryClient.ensureQueryData(workspaceQuery),
   head: () => ({ meta: [
-    { title: 'TikTok HD Optimizer — HYPER METHODE' },
-    { name: 'description', content: 'Prepare compatibility-focused TikTok export settings with HYPER METHODE.' },
-    { property: 'og:title', content: 'TikTok HD Optimizer — HYPER METHODE' },
-    { property: 'og:description', content: 'Configure vertical, H.264, AAC, and fast-start export settings.' },
+    { title: 'TikTok Export — HYPER METHODE' },
+    { name: 'description', content: 'Convert videos to TikTok-ready MP4 in your browser. Keeps your quality as high as possible.' },
+    { property: 'og:title', content: 'TikTok Export — HYPER METHODE' },
+    { property: 'og:description', content: '1080×1920 H.264 exports made on your own device, no upload.' },
     { property: 'og:type', content: 'website' },
     { name: 'twitter:card', content: 'summary' },
   ] }),
-  component: () => <ToolWorkspace mode="tiktok" />,
+  component: BrowserExporter,
 });

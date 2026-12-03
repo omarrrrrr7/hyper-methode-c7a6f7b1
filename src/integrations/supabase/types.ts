@@ -22,6 +22,7 @@ export type Database = {
           id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           amount: number
           created_at?: string
@@ -53,6 +54,7 @@ export type Database = {
           trial_balance: number
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           purchased_balance?: number
           subscription_balance?: number
@@ -75,6 +77,48 @@ export type Database = {
           },
         ]
       }
+      exports: {
+        Row: {
+          created_at: string
+          credits_charged: number
+          fps: number
+          height: number
+          id: string
+          paid_with: string
+          preset: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          credits_charged?: number
+          fps: number
+          height: number
+          id?: string
+          paid_with: string
+          preset: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          credits_charged?: number
+          fps?: number
+          height?: number
+          id?: string
+          paid_with?: string
+          preset?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "exports_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       payments: {
         Row: {
           created_at: string
@@ -87,6 +131,7 @@ export type Database = {
           stripe_session_id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           credits?: number
@@ -119,6 +164,160 @@ export type Database = {
           },
         ]
       }
+      plus_weekly_grants: {
+        Row: {
+          created_at: string
+          credits: number
+          user_id: string
+          week_start: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          credits: number
+          user_id: string
+          week_start: string
+        }
+        Update: {
+          created_at?: string
+          credits?: number
+          user_id?: string
+          week_start?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "plus_weekly_grants_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      polar_events: {
+        Row: {
+          event_id: string
+          event_type: string
+          note: string | null
+          processed_at: string
+          user_id: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          event_id: string
+          event_type: string
+          note?: string | null
+          processed_at?: string
+          user_id?: string | null
+        }
+        Update: {
+          event_id?: string
+          event_type?: string
+          note?: string | null
+          processed_at?: string
+          user_id?: string | null
+        }
+        Relationships: []
+      }
+      polar_orders: {
+        Row: {
+          amount: number
+          created_at: string
+          credits: number
+          credits_revoked: number
+          currency: string
+          flagged: boolean
+          order_id: string
+          plan: string
+          refunded_at: string | null
+          status: string
+          subscription_id: string | null
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          amount?: number
+          created_at?: string
+          credits?: number
+          credits_revoked?: number
+          currency?: string
+          flagged?: boolean
+          order_id: string
+          plan: string
+          refunded_at?: string | null
+          status?: string
+          subscription_id?: string | null
+          user_id: string
+        }
+        Update: {
+          amount?: number
+          created_at?: string
+          credits?: number
+          credits_revoked?: number
+          currency?: string
+          flagged?: boolean
+          order_id?: string
+          plan?: string
+          refunded_at?: string | null
+          status?: string
+          subscription_id?: string | null
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "polar_orders_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      polar_subscriptions: {
+        Row: {
+          cancel_at_period_end: boolean
+          created_at: string
+          current_period_end: string | null
+          plan: string
+          revoked_at: string | null
+          status: string
+          subscription_id: string
+          updated_at: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          cancel_at_period_end?: boolean
+          created_at?: string
+          current_period_end?: string | null
+          plan: string
+          revoked_at?: string | null
+          status: string
+          subscription_id: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          cancel_at_period_end?: boolean
+          created_at?: string
+          current_period_end?: string | null
+          plan?: string
+          revoked_at?: string | null
+          status?: string
+          subscription_id?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "polar_subscriptions_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       processing_jobs: {
         Row: {
           completed_at: string | null
@@ -140,6 +339,7 @@ export type Database = {
           user_id: string
           video_id: string
         }
+        ComputedFields: never
         Insert: {
           completed_at?: string | null
           created_at?: string
@@ -205,6 +405,7 @@ export type Database = {
           id: string
           trial_end: string
         }
+        ComputedFields: never
         Insert: {
           avatar_url?: string | null
           created_at?: string
@@ -227,6 +428,7 @@ export type Database = {
           event_type: string
           processed_at: string
         }
+        ComputedFields: never
         Insert: {
           event_id: string
           event_type: string
@@ -252,6 +454,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           cancel_at_period_end?: boolean
           created_at?: string
@@ -299,6 +502,7 @@ export type Database = {
           user_id: string
           width: number | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           duration?: number | null
@@ -354,6 +558,11 @@ export type Database = {
         Args: { _user: string; _week_start: string }
         Returns: boolean
       }
+      grant_polar_plus_weekly: {
+        Args: { _credits: number; _user: string; _week_start: string }
+        Returns: boolean
+      }
+      has_premium: { Args: { _user: string }; Returns: boolean }
       record_checkout: {
         Args: {
           _bucket: string
@@ -364,7 +573,32 @@ export type Database = {
         }
         Returns: boolean
       }
+      record_export: {
+        Args: {
+          _cost_fps60: number
+          _cost_hd: number
+          _fps: number
+          _free_max_height: number
+          _free_per_day: number
+          _height: number
+          _preset: string
+        }
+        Returns: Json
+      }
+      record_polar_order: {
+        Args: {
+          _amount: number
+          _credits: number
+          _currency: string
+          _order: string
+          _plan: string
+          _subscription: string
+          _user: string
+        }
+        Returns: boolean
+      }
       refund_payment: { Args: { _payment_intent: string }; Returns: boolean }
+      refund_polar_order: { Args: { _order: string }; Returns: string }
     }
     Enums: {
       [_ in never]: never

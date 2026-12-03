@@ -2,76 +2,53 @@ import { createServerFn } from '@tanstack/react-start';
 import { getRequest } from '@tanstack/react-start/server';
 import { z } from 'zod';
 import { requireSupabaseAuth } from '@/integrations/supabase/auth-middleware';
-import { CHECKOUT_PLANS, PLUS_PRODUCT, PREMIUM_PRODUCT, type CheckoutPlan } from './billing-plans';
-import { stripeClient } from './billing.server';
-import { portalError, processCheckoutSession } from './billing-processing.server';
+import { POLAR_PLANS, POLAR_PLAN_IDS } from './plans';
+import { polarClient } from './polar.server';
 
-const planIds = Object.keys(CHECKOUT_PLANS) as [CheckoutPlan, ...CheckoutPlan[]];
-
-async function findCustomer(stripe: ReturnType<typeof stripeClient>, email: string) {
-  const list = await stripe.customers.list({ email, limit: 1 });
-  return list.data[0]?.id;
+function appOrigin() {
+  const origin = new URL(getRequest().url).origin;
+  return /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(origin)
+    ? 'https://id-preview--2d1015f4-d46c-5c7c-a996-ef5c87f071c8.lovable.app'
+    : origin;
 }
 
 export const createCheckout = createServerFn({ method: 'POST' })
   .middleware([requireSupabaseAuth])
-  .inputValidator((d) => z.object({ plan: z.enum(planIds), dollars: z.number().int().min(5).max(100).optional() }).parse(d))
+  .inputValidator((d) => z.object({ plan: z.enum(POLAR_PLAN_IDS) }).parse(d))
   .handler(async ({ data, context }) => {
+    const plan = POLAR_PLANS[data.plan];
+    if (!plan.productId) return { url: null, error: `${plan.label} is not set up in Polar yet.` };
     const email = typeof context.claims.email === 'string' ? context.claims.email : undefined;
-    const stripe = stripeClient();
-    const plan = CHECKOUT_PLANS[data.plan];
-    const customer = email ? await findCustomer(stripe, email) : undefined;
-    const origin = new URL(getRequest().url).origin;
-    const session = await stripe.checkout.sessions.create({
-      mode: plan.mode,
-      ...(customer ? { customer } : email ? { customer_email: email } : {}),
-      client_reference_id: context.userId,
-      metadata: { user_id: context.userId, plan: data.plan },
-      ...(plan.mode === 'subscription' ? { subscription_data: { metadata: { user_id: context.userId, plan: data.plan } } } : {}),
-      line_items: [{ price: plan.price, quantity: data.plan === 'credits' ? (data.dollars ?? 10) : 1  }],
-      success_url: `${origin}/credits?session_id={CHECKOUT_SESSION_ID}`,
-      cancel_url: `${origin}/pricing`,
-    });
-    if (!session.url) throw new Error('Checkout could not be started.');
-    return { url: session.url };
-  });
-
-export const confirmCheckout = createServerFn({ method: 'POST' })
-  .middleware([requireSupabaseAuth])
-  .inputValidator((d) => z.object({ sessionId: z.string().regex(/^cs_[A-Za-z0-9_]+$/).max(255) }).parse(d))
-  .handler(async ({ data, context }) => {
-    const stripe = stripeClient();
-    const session = await stripe.checkout.sessions.retrieve(data.sessionId, { expand: ['line_items'] });
-    return processCheckoutSession(session, context.userId);
-  });
-
-export const getMembership = createServerFn({ method: 'GET' })
-  .middleware([requireSupabaseAuth])
-  .handler(async ({ context }) => {
-    const lifetime = await context.supabase.from('payments').select('plan').eq('plan', 'premium_lifetime').eq('status', 'complete').limit(1);
-    if (lifetime.data?.length) return { tier: 'premium' as const, renews: null, lifetime: true };
-    const email = typeof context.claims.email === 'string' ? context.claims.email : undefined;
-    if (!email) return { tier: 'free' as const, renews: null, lifetime: false };
-    const stripe = stripeClient();
-    const customer = await findCustomer(stripe, email);
-    if (!customer) return { tier: 'free' as const, renews: null, lifetime: false };
-    const subs = await stripe.subscriptions.list({ customer, status: 'active', limit: 5 });
-    for (const product of [PREMIUM_PRODUCT, PLUS_PRODUCT]) {
-      const sub = subs.data.find((s) => s.items.data.some((i) => i.price.product === product));
-      if (sub) return { tier: product === PREMIUM_PRODUCT ? 'premium' as const : 'plus' as const, renews: new Date((sub.items.data[0]?.current_period_end ?? 0) * 1000).toISOString(), lifetime: false };
+    try {
+      const checkout = await polarClient().checkouts.create({
+        products: [plan.productId],
+        external_customer_id: context.userId,
+        ...(email ? { customer_email: email } : {}),
+        metadata: { user_id: context.userId, plan: data.plan },
+        success_url: `${appOrigin()}/credits?checkout=success`,
+      });
+      return { url: checkout.url, error: null };
+    } catch (error) {
+      console.error('Polar checkout failed', error instanceof Error ? error.message : error);
+      return { url: null, error: 'Checkout could not be started. Please try again in a moment.' };
     }
-    return { tier: 'free' as const, renews: null, lifetime: false };
   });
 
 export const openBillingPortal = createServerFn({ method: 'POST' })
   .middleware([requireSupabaseAuth])
   .handler(async ({ context }) => {
-    const email = typeof context.claims.email === 'string' ? context.claims.email : undefined;
-    const stripe = stripeClient();
-    const customer = email ? await findCustomer(stripe, email) : undefined;
-    if (!customer) throw new Error('No billing account yet.');
     try {
-      const portal = await stripe.billingPortal.sessions.create({ customer, return_url: `${new URL(getRequest().url).origin}/credits` });
-      return { url: portal.url };
-    } catch (error) { throw portalError(error); }
+      const session = await polarClient().customerSessions.create({ external_customer_id: context.userId, return_url: `${appOrigin()}/credits` });
+      return { url: session.customer_portal_url, error: null };
+    } catch (error) {
+      console.error('Polar portal failed', error instanceof Error ? error.message : error);
+      return { url: null, error: 'The billing portal could not be opened. If you have never paid, there is nothing to manage yet.' };
+    }
+  });
+
+export const getMembership = createServerFn({ method: 'GET' })
+  .middleware([requireSupabaseAuth])
+  .handler(async ({ context }) => {
+    const { getMembershipFor } = await import('./membership.server');
+    return getMembershipFor(context.supabase, context.userId);
   });

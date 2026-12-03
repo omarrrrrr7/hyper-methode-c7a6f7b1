@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { availableCredits, MAX_UPLOAD_BYTES, TRIAL_CREDITS, validateVideoFile } from '@/lib/video-rules';
-import { aspectRatio, browserVideoRecommendations, PROCESSING_CREDIT_COSTS, processingCreditEstimate } from '@/lib/tool-rules';
+import { aspectRatio, browserVideoRecommendations } from '@/lib/tool-rules';
+import { EXPORT_PRESETS, outputSize, targetFps, percentSaved, ffmpegArgs, parseSourceFps } from '@/lib/export-presets';
 
 describe('Video upload rules', () => {
   it('accepts an MP4 at exactly 100 MB', () => {
@@ -27,29 +28,27 @@ describe('Trial wallet rules', () => {
   });
 });
 
-describe('Tool credit costs', () => {
-  it('charges 10 credits for 4K', () => {
-    expect(PROCESSING_CREDIT_COSTS.fourK).toBe(10);
-    expect(processingCreditEstimate('4K', 'Original FPS')).toBe(10);
+describe('Browser export presets', () => {
+  const best = EXPORT_PRESETS.find((p) => p.id === 'tiktok_best')!;
+  const sixty = EXPORT_PRESETS.find((p) => p.id === 'tiktok_60')!;
+  it('exports 1080x1920 for paid exports and caps free exports at 720p', () => {
+    expect(outputSize(best, null)).toEqual({ width: 1080, height: 1920 });
+    expect(outputSize(best, 720)).toEqual({ width: 406, height: 720 });
   });
-
-  it('charges 6 credits for HD', () => {
-    expect(PROCESSING_CREDIT_COSTS.hd).toBe(6);
-    expect(processingCreditEstimate('HD', 'Original FPS')).toBe(6);
+  it('keeps 60 fps only when the source has it', () => {
+    expect(targetFps(sixty, 59.94)).toBe(60);
+    expect(targetFps(sixty, 29.97)).toBe(30);
+    expect(targetFps(best, 60)).toBe(30);
   });
-
-  it('charges 6 credits for 60 fps', () => {
-    expect(PROCESSING_CREDIT_COSTS.fps60).toBe(6);
-    expect(processingCreditEstimate('Original', '60 FPS')).toBe(6);
+  it('encodes H.264 + AAC with faststart', () => {
+    const args = ffmpegArgs(best, 'pad', { width: 1080, height: 1920 }, 30, 'in.mp4', 'out.mp4').join(' ');
+    expect(args).toContain('-c:v libx264');
+    expect(args).toContain('-c:a aac');
+    expect(args).toContain('+faststart');
   });
-
-  it('charges 8 credits for 120 fps', () => {
-    expect(PROCESSING_CREDIT_COSTS.fps120).toBe(8);
-    expect(processingCreditEstimate('Original', '120 FPS')).toBe(8);
-  });
-
-  it('adds selected resolution and frame-rate charges', () => {
-    expect(processingCreditEstimate('4K', '120 FPS')).toBe(18);
+  it('reads source fps and computes percent saved', () => {
+    expect(parseSourceFps('Stream #0:0: Video: h264, yuv420p, 1920x1080, 29.97 fps, 30 tbr')).toBe(29.97);
+    expect(percentSaved(100, 25)).toBe(75);
   });
 });
 

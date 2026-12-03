@@ -36,6 +36,20 @@
       "when": 1796088256273,
       "tag": "0004_add_stripe_subscription_lifecycle",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1796256976453,
+      "tag": "0005_add_polar_payments",
+      "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1796257080472,
+      "tag": "0006_add_browser_exports",
+      "breakpoints": true
     }
   ]
 }

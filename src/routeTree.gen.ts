@@ -23,6 +23,7 @@ import { Route as AuthenticatedSettingsRouteImport } from './routes/_authenticat
 import { Route as AuthenticatedTiktokHdRouteImport } from './routes/_authenticated/tiktok-hd'
 import { Route as AuthenticatedVideosRouteImport } from './routes/_authenticated/videos'
 import { Route as ApiPublicJobsPlusWeeklyCreditsRouteImport } from './routes/api/public/jobs/plus-weekly-credits'
+import { Route as ApiPublicWebhooksPolarRouteImport } from './routes/api/public/webhooks/polar'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -94,6 +95,11 @@ const ApiPublicJobsPlusWeeklyCreditsRoute =
     path: '/api/public/jobs/plus-weekly-credits',
     getParentRoute: () => rootRouteImport,
   } as any)
+const ApiPublicWebhooksPolarRoute = ApiPublicWebhooksPolarRouteImport.update({
+  id: '/api/public/webhooks/polar',
+  path: '/api/public/webhooks/polar',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -109,6 +115,7 @@ export interface FileRoutesByFullPath {
   '/tiktok-hd': typeof AuthenticatedTiktokHdRoute
   '/videos': typeof AuthenticatedVideosRoute
   '/api/public/jobs/plus-weekly-credits': typeof ApiPublicJobsPlusWeeklyCreditsRoute
+  '/api/public/webhooks/polar': typeof ApiPublicWebhooksPolarRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -124,6 +131,7 @@ export interface FileRoutesByTo {
   '/tiktok-hd': typeof AuthenticatedTiktokHdRoute
   '/videos': typeof AuthenticatedVideosRoute
   '/api/public/jobs/plus-weekly-credits': typeof ApiPublicJobsPlusWeeklyCreditsRoute
+  '/api/public/webhooks/polar': typeof ApiPublicWebhooksPolarRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -141,6 +149,7 @@ export interface FileRoutesById {
   '/_authenticated/tiktok-hd': typeof AuthenticatedTiktokHdRoute
   '/_authenticated/videos': typeof AuthenticatedVideosRoute
   '/api/public/jobs/plus-weekly-credits': typeof ApiPublicJobsPlusWeeklyCreditsRoute
+  '/api/public/webhooks/polar': typeof ApiPublicWebhooksPolarRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -158,6 +167,7 @@ export interface FileRouteTypes {
     | '/tiktok-hd'
     | '/videos'
     | '/api/public/jobs/plus-weekly-credits'
+    | '/api/public/webhooks/polar'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -173,6 +183,7 @@ export interface FileRouteTypes {
     | '/tiktok-hd'
     | '/videos'
     | '/api/public/jobs/plus-weekly-credits'
+    | '/api/public/webhooks/polar'
   id:
     | '__root__'
     | '/'
@@ -189,6 +200,7 @@ export interface FileRouteTypes {
     | '/_authenticated/tiktok-hd'
     | '/_authenticated/videos'
     | '/api/public/jobs/plus-weekly-credits'
+    | '/api/public/webhooks/polar'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -198,6 +210,7 @@ export interface RootRouteChildren {
   PricingRoute: typeof PricingRoute
   ResetPasswordRoute: typeof ResetPasswordRoute
   ApiPublicJobsPlusWeeklyCreditsRoute: typeof ApiPublicJobsPlusWeeklyCreditsRoute
+  ApiPublicWebhooksPolarRoute: typeof ApiPublicWebhooksPolarRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -300,6 +313,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicJobsPlusWeeklyCreditsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/webhooks/polar': {
+      id: '/api/public/webhooks/polar'
+      path: '/api/public/webhooks/polar'
+      fullPath: '/api/public/webhooks/polar'
+      preLoaderRoute: typeof ApiPublicWebhooksPolarRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -335,6 +355,7 @@ const rootRouteChildren: RootRouteChildren = {
   PricingRoute: PricingRoute,
   ResetPasswordRoute: ResetPasswordRoute,
   ApiPublicJobsPlusWeeklyCreditsRoute: ApiPublicJobsPlusWeeklyCreditsRoute,
+  ApiPublicWebhooksPolarRoute: ApiPublicWebhooksPolarRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

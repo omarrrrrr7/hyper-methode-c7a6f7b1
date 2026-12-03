@@ -17,7 +17,7 @@ export const Route = createFileRoute('/')({
 });
 
 const tools = [
-  { to: '/tiktok-hd', title: 'TikTok HD Optimizer', description: 'Prepare vertical H.264 and AAC export settings with control.', icon: SlidersHorizontal },
+  { to: '/tiktok-hd', title: 'TikTok Export', description: 'Convert to a 1080×1920 H.264 MP4 right in your browser, no upload.', icon: SlidersHorizontal },
   { to: '/checker', title: 'Advanced Video Checker', description: 'Inspect real metadata and download a technical browser report.', icon: ScanLine },
   { to: '/enhancer', title: 'Professional Video Enhancer', description: 'Compare your original with live color adjustments.', icon: WandSparkles },
   { to: '/post', title: 'Social Post Studio', description: 'Prepare your video and caption for every vertical platform.', icon: Film },
@@ -27,7 +27,7 @@ const faqs = [
   { q: 'Which files can I upload?', a: 'Your private library accepts MP4 and MOV files up to 100 MB each.' },
   { q: 'What does the free trial include?', a: `New eligible accounts receive seven days and ${TRIAL_CREDITS} trial credits, with private uploads and basic browser inspection.` },
   { q: 'Can HYPER METHODE prevent social platform compression?', a: 'No. Export settings can improve compatibility, but no tool can guarantee unchanged quality after a platform processes your upload.' },
-  { q: 'Is full video processing available?', a: 'Not yet. Processed exports require an external FFmpeg service. The interface clearly marks unavailable processing and never deducts credits for it.' },
+  { q: 'Where is my video converted?', a: 'TikTok exports run inside your own browser tab — your video is not uploaded for conversion. Presets keep your quality as high as possible, but TikTok re-compresses every upload. AI upscaling is offered only in the separate desktop app, which runs on your own computer.' },
 ];
 
 function Index() {
@@ -54,7 +54,7 @@ function Index() {
       <div className="mt-9 grid gap-4 sm:grid-cols-2">{tools.map((tool, index) => <Link key={tool.to} to={tool.to} className="group rounded-xl border border-border bg-card p-7 transition-colors hover:border-primary"><div className="flex items-start justify-between"><tool.icon className="h-7 w-7 text-primary" /><span className="font-display text-xs text-muted-foreground">0{index + 1}</span></div><h3 className="mt-10 font-display text-lg font-bold">{tool.title}</h3><p className="mt-3 text-sm leading-6 text-muted-foreground">{tool.description}</p><span className="mt-6 flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-primary">Open tool <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" /></span></Link>)}</div>
     </section>
 
-    <section className="border-y border-border bg-card/50"><div className="mx-auto grid max-w-7xl gap-10 px-6 py-20 lg:grid-cols-2"><div><p className="section-label">HOW IT WORKS</p><h2 className="mt-4 font-display text-3xl font-extrabold">From original to intentional.</h2><p className="mt-5 max-w-md text-sm leading-6 text-muted-foreground">Start with a secure original, inspect what your browser can verify, then prepare the right settings for your destination.</p></div><ol className="space-y-6">{['Upload your video.', 'Analyze your video.', 'Choose your processing method.', 'Download your optimized video.'].map((step, index) => <li key={step} className="flex items-center gap-5 border-b border-border pb-5"><span className="font-display text-sm text-primary">0{index + 1}</span><span className="text-sm font-medium">{step}</span></li>)}</ol></div></section>
+    <section className="border-y border-border bg-card/50"><div className="mx-auto grid max-w-7xl gap-10 px-6 py-20 lg:grid-cols-2"><div><p className="section-label">HOW IT WORKS</p><h2 className="mt-4 font-display text-3xl font-extrabold">From original to intentional.</h2><p className="mt-5 max-w-md text-sm leading-6 text-muted-foreground">Start with a secure original, inspect what your browser can verify, then prepare the right settings for your destination.</p></div><ol className="space-y-6">{['Upload your video.', 'Analyze your video.', 'Pick a TikTok preset.', 'Export in your browser and download.'].map((step, index) => <li key={step} className="flex items-center gap-5 border-b border-border pb-5"><span className="font-display text-sm text-primary">0{index + 1}</span><span className="text-sm font-medium">{step}</span></li>)}</ol></div></section>
 
     <section className="mx-auto grid max-w-7xl gap-10 px-6 py-20 lg:grid-cols-[0.8fr_1.2fr]"><div><p className="section-label">QUESTIONS, ANSWERED</p><h2 className="mt-4 font-display text-3xl font-extrabold">Clarity before export.</h2><Button asChild variant="outline" className="mt-7"><Link to="/pricing">View pricing</Link></Button></div><div>{faqs.map((faq) => <details key={faq.q} className="border-b border-border py-5"><summary className="cursor-pointer text-sm font-semibold">{faq.q}</summary><p className="mt-3 text-sm leading-6 text-muted-foreground">{faq.a}</p></details>)}</div></section>
   </>;
