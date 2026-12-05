@@ -14,14 +14,18 @@ import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/
 import { Route as AuthRouteImport } from './routes/auth'
 import { Route as PricingRouteImport } from './routes/pricing'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
+import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/admin'
 import { Route as AuthenticatedCheckerRouteImport } from './routes/_authenticated/checker'
 import { Route as AuthenticatedCreditsRouteImport } from './routes/_authenticated/credits'
 import { Route as AuthenticatedDashboardRouteImport } from './routes/_authenticated/dashboard'
+import { Route as AuthenticatedDownloadRouteImport } from './routes/_authenticated/download'
 import { Route as AuthenticatedEnhancerRouteImport } from './routes/_authenticated/enhancer'
 import { Route as AuthenticatedPostRouteImport } from './routes/_authenticated/post'
 import { Route as AuthenticatedSettingsRouteImport } from './routes/_authenticated/settings'
 import { Route as AuthenticatedTiktokHdRouteImport } from './routes/_authenticated/tiktok-hd'
 import { Route as AuthenticatedVideosRouteImport } from './routes/_authenticated/videos'
+import { Route as ApiPublicDesktopLicenseRouteImport } from './routes/api/public/desktop/license'
+import { Route as ApiPublicDesktopVersionRouteImport } from './routes/api/public/desktop/version'
 import { Route as ApiPublicJobsPlusWeeklyCreditsRouteImport } from './routes/api/public/jobs/plus-weekly-credits'
 import { Route as ApiPublicWebhooksPolarRouteImport } from './routes/api/public/webhooks/polar'
 
@@ -49,6 +53,11 @@ const ResetPasswordRoute = ResetPasswordRouteImport.update({
   path: '/reset-password',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthenticatedAdminRoute = AuthenticatedAdminRouteImport.update({
+  id: '/admin',
+  path: '/admin',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
 const AuthenticatedCheckerRoute = AuthenticatedCheckerRouteImport.update({
   id: '/checker',
   path: '/checker',
@@ -62,6 +71,11 @@ const AuthenticatedCreditsRoute = AuthenticatedCreditsRouteImport.update({
 const AuthenticatedDashboardRoute = AuthenticatedDashboardRouteImport.update({
   id: '/dashboard',
   path: '/dashboard',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedDownloadRoute = AuthenticatedDownloadRouteImport.update({
+  id: '/download',
+  path: '/download',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
 const AuthenticatedEnhancerRoute = AuthenticatedEnhancerRouteImport.update({
@@ -89,6 +103,16 @@ const AuthenticatedVideosRoute = AuthenticatedVideosRouteImport.update({
   path: '/videos',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const ApiPublicDesktopLicenseRoute = ApiPublicDesktopLicenseRouteImport.update({
+  id: '/api/public/desktop/license',
+  path: '/api/public/desktop/license',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicDesktopVersionRoute = ApiPublicDesktopVersionRouteImport.update({
+  id: '/api/public/desktop/version',
+  path: '/api/public/desktop/version',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiPublicJobsPlusWeeklyCreditsRoute =
   ApiPublicJobsPlusWeeklyCreditsRouteImport.update({
     id: '/api/public/jobs/plus-weekly-credits',
@@ -106,14 +130,18 @@ export interface FileRoutesByFullPath {
   '/auth': typeof AuthRoute
   '/pricing': typeof PricingRoute
   '/reset-password': typeof ResetPasswordRoute
+  '/admin': typeof AuthenticatedAdminRoute
   '/checker': typeof AuthenticatedCheckerRoute
   '/credits': typeof AuthenticatedCreditsRoute
   '/dashboard': typeof AuthenticatedDashboardRoute
+  '/download': typeof AuthenticatedDownloadRoute
   '/enhancer': typeof AuthenticatedEnhancerRoute
   '/post': typeof AuthenticatedPostRoute
   '/settings': typeof AuthenticatedSettingsRoute
   '/tiktok-hd': typeof AuthenticatedTiktokHdRoute
   '/videos': typeof AuthenticatedVideosRoute
+  '/api/public/desktop/license': typeof ApiPublicDesktopLicenseRoute
+  '/api/public/desktop/version': typeof ApiPublicDesktopVersionRoute
   '/api/public/jobs/plus-weekly-credits': typeof ApiPublicJobsPlusWeeklyCreditsRoute
   '/api/public/webhooks/polar': typeof ApiPublicWebhooksPolarRoute
 }
@@ -122,14 +150,18 @@ export interface FileRoutesByTo {
   '/auth': typeof AuthRoute
   '/pricing': typeof PricingRoute
   '/reset-password': typeof ResetPasswordRoute
+  '/admin': typeof AuthenticatedAdminRoute
   '/checker': typeof AuthenticatedCheckerRoute
   '/credits': typeof AuthenticatedCreditsRoute
   '/dashboard': typeof AuthenticatedDashboardRoute
+  '/download': typeof AuthenticatedDownloadRoute
   '/enhancer': typeof AuthenticatedEnhancerRoute
   '/post': typeof AuthenticatedPostRoute
   '/settings': typeof AuthenticatedSettingsRoute
   '/tiktok-hd': typeof AuthenticatedTiktokHdRoute
   '/videos': typeof AuthenticatedVideosRoute
+  '/api/public/desktop/license': typeof ApiPublicDesktopLicenseRoute
+  '/api/public/desktop/version': typeof ApiPublicDesktopVersionRoute
   '/api/public/jobs/plus-weekly-credits': typeof ApiPublicJobsPlusWeeklyCreditsRoute
   '/api/public/webhooks/polar': typeof ApiPublicWebhooksPolarRoute
 }
@@ -140,14 +172,18 @@ export interface FileRoutesById {
   '/auth': typeof AuthRoute
   '/pricing': typeof PricingRoute
   '/reset-password': typeof ResetPasswordRoute
+  '/_authenticated/admin': typeof AuthenticatedAdminRoute
   '/_authenticated/checker': typeof AuthenticatedCheckerRoute
   '/_authenticated/credits': typeof AuthenticatedCreditsRoute
   '/_authenticated/dashboard': typeof AuthenticatedDashboardRoute
+  '/_authenticated/download': typeof AuthenticatedDownloadRoute
   '/_authenticated/enhancer': typeof AuthenticatedEnhancerRoute
   '/_authenticated/post': typeof AuthenticatedPostRoute
   '/_authenticated/settings': typeof AuthenticatedSettingsRoute
   '/_authenticated/tiktok-hd': typeof AuthenticatedTiktokHdRoute
   '/_authenticated/videos': typeof AuthenticatedVideosRoute
+  '/api/public/desktop/license': typeof ApiPublicDesktopLicenseRoute
+  '/api/public/desktop/version': typeof ApiPublicDesktopVersionRoute
   '/api/public/jobs/plus-weekly-credits': typeof ApiPublicJobsPlusWeeklyCreditsRoute
   '/api/public/webhooks/polar': typeof ApiPublicWebhooksPolarRoute
 }
@@ -158,14 +194,18 @@ export interface FileRouteTypes {
     | '/auth'
     | '/pricing'
     | '/reset-password'
+    | '/admin'
     | '/checker'
     | '/credits'
     | '/dashboard'
+    | '/download'
     | '/enhancer'
     | '/post'
     | '/settings'
     | '/tiktok-hd'
     | '/videos'
+    | '/api/public/desktop/license'
+    | '/api/public/desktop/version'
     | '/api/public/jobs/plus-weekly-credits'
     | '/api/public/webhooks/polar'
   fileRoutesByTo: FileRoutesByTo
@@ -174,14 +214,18 @@ export interface FileRouteTypes {
     | '/auth'
     | '/pricing'
     | '/reset-password'
+    | '/admin'
     | '/checker'
     | '/credits'
     | '/dashboard'
+    | '/download'
     | '/enhancer'
     | '/post'
     | '/settings'
     | '/tiktok-hd'
     | '/videos'
+    | '/api/public/desktop/license'
+    | '/api/public/desktop/version'
     | '/api/public/jobs/plus-weekly-credits'
     | '/api/public/webhooks/polar'
   id:
@@ -191,14 +235,18 @@ export interface FileRouteTypes {
     | '/auth'
     | '/pricing'
     | '/reset-password'
+    | '/_authenticated/admin'
     | '/_authenticated/checker'
     | '/_authenticated/credits'
     | '/_authenticated/dashboard'
+    | '/_authenticated/download'
     | '/_authenticated/enhancer'
     | '/_authenticated/post'
     | '/_authenticated/settings'
     | '/_authenticated/tiktok-hd'
     | '/_authenticated/videos'
+    | '/api/public/desktop/license'
+    | '/api/public/desktop/version'
     | '/api/public/jobs/plus-weekly-credits'
     | '/api/public/webhooks/polar'
   fileRoutesById: FileRoutesById
@@ -209,6 +257,8 @@ export interface RootRouteChildren {
   AuthRoute: typeof AuthRoute
   PricingRoute: typeof PricingRoute
   ResetPasswordRoute: typeof ResetPasswordRoute
+  ApiPublicDesktopLicenseRoute: typeof ApiPublicDesktopLicenseRoute
+  ApiPublicDesktopVersionRoute: typeof ApiPublicDesktopVersionRoute
   ApiPublicJobsPlusWeeklyCreditsRoute: typeof ApiPublicJobsPlusWeeklyCreditsRoute
   ApiPublicWebhooksPolarRoute: typeof ApiPublicWebhooksPolarRoute
 }
@@ -250,6 +300,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ResetPasswordRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_authenticated/admin': {
+      id: '/_authenticated/admin'
+      path: '/admin'
+      fullPath: '/admin'
+      preLoaderRoute: typeof AuthenticatedAdminRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/checker': {
       id: '/_authenticated/checker'
       path: '/checker'
@@ -269,6 +326,13 @@ declare module '@tanstack/react-router' {
       path: '/dashboard'
       fullPath: '/dashboard'
       preLoaderRoute: typeof AuthenticatedDashboardRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/download': {
+      id: '/_authenticated/download'
+      path: '/download'
+      fullPath: '/download'
+      preLoaderRoute: typeof AuthenticatedDownloadRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
     '/_authenticated/enhancer': {
@@ -306,6 +370,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedVideosRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/api/public/desktop/license': {
+      id: '/api/public/desktop/license'
+      path: '/api/public/desktop/license'
+      fullPath: '/api/public/desktop/license'
+      preLoaderRoute: typeof ApiPublicDesktopLicenseRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/desktop/version': {
+      id: '/api/public/desktop/version'
+      path: '/api/public/desktop/version'
+      fullPath: '/api/public/desktop/version'
+      preLoaderRoute: typeof ApiPublicDesktopVersionRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/jobs/plus-weekly-credits': {
       id: '/api/public/jobs/plus-weekly-credits'
       path: '/api/public/jobs/plus-weekly-credits'
@@ -324,9 +402,11 @@ declare module '@tanstack/react-router' {
 }
 
 interface AuthenticatedRouteRouteChildren {
+  AuthenticatedAdminRoute: typeof AuthenticatedAdminRoute
   AuthenticatedCheckerRoute: typeof AuthenticatedCheckerRoute
   AuthenticatedCreditsRoute: typeof AuthenticatedCreditsRoute
   AuthenticatedDashboardRoute: typeof AuthenticatedDashboardRoute
+  AuthenticatedDownloadRoute: typeof AuthenticatedDownloadRoute
   AuthenticatedEnhancerRoute: typeof AuthenticatedEnhancerRoute
   AuthenticatedPostRoute: typeof AuthenticatedPostRoute
   AuthenticatedSettingsRoute: typeof AuthenticatedSettingsRoute
@@ -335,9 +415,11 @@ interface AuthenticatedRouteRouteChildren {
 }
 
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
+  AuthenticatedAdminRoute: AuthenticatedAdminRoute,
   AuthenticatedCheckerRoute: AuthenticatedCheckerRoute,
   AuthenticatedCreditsRoute: AuthenticatedCreditsRoute,
   AuthenticatedDashboardRoute: AuthenticatedDashboardRoute,
+  AuthenticatedDownloadRoute: AuthenticatedDownloadRoute,
   AuthenticatedEnhancerRoute: AuthenticatedEnhancerRoute,
   AuthenticatedPostRoute: AuthenticatedPostRoute,
   AuthenticatedSettingsRoute: AuthenticatedSettingsRoute,
@@ -354,6 +436,8 @@ const rootRouteChildren: RootRouteChildren = {
   AuthRoute: AuthRoute,
   PricingRoute: PricingRoute,
   ResetPasswordRoute: ResetPasswordRoute,
+  ApiPublicDesktopLicenseRoute: ApiPublicDesktopLicenseRoute,
+  ApiPublicDesktopVersionRoute: ApiPublicDesktopVersionRoute,
   ApiPublicJobsPlusWeeklyCreditsRoute: ApiPublicJobsPlusWeeklyCreditsRoute,
   ApiPublicWebhooksPolarRoute: ApiPublicWebhooksPolarRoute,
 }
