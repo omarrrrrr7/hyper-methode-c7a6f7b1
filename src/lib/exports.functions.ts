@@ -28,9 +28,10 @@ export const getExportAllowance = createServerFn({ method: 'GET' })
   .middleware([requireSupabaseAuth])
   .handler(async ({ context }) => {
     const start = new Date(); start.setUTCHours(0, 0, 0, 0);
-    const [premium, used] = await Promise.all([
-      context.supabase.rpc('has_premium', { _user: context.userId }),
+    const { getMembershipFor } = await import('./membership.server');
+    const [membership, used] = await Promise.all([
+      getMembershipFor(context.supabase, context.userId),
       context.supabase.from('exports').select('id', { count: 'exact', head: true }).eq('paid_with', 'free').gte('created_at', start.toISOString()),
     ]);
-    return { premium: Boolean(premium.data), freeLeft: Math.max(0, EXPORT_LIMITS.freeExportsPerDay - (used.count ?? 0)) };
+    return { premium: membership.tier === 'premium', freeLeft: Math.max(0, EXPORT_LIMITS.freeExportsPerDay - (used.count ?? 0)) };
   });
