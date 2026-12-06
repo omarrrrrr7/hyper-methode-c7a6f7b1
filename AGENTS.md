@@ -32,4 +32,8 @@ use the editor.
 ## Project rules
 - Brand chrome (logo, header, footer, loader) lives in src/components/brand and wraps <Outlet /> in __root.tsx — one place to change the brand.
 - The app always renders in dark mode (`dark` class on <html>); brand colors are tokens in the .dark block of src/styles.css.
-- Payments use the user's own Stripe account (BYOK); price IDs live in src/lib/billing-plans.ts and credits are granted once per checkout via the record_checkout DB function.
+- Payments use Polar (sandbox until go-live) via @polar-sh/sdk in *.server.ts only; plan→product IDs and all limits live in src/lib/plans.ts — one config to edit.
+- Purchases grant credits/plans only in the signed Polar webhook (src/routes/api/public/webhooks/polar.ts); polar_events + DB functions make every grant idempotent.
+- Video exports run in the browser (ffmpeg.wasm single-thread, presets in src/lib/export-presets.ts); the server only counts/charges via record_export before download — no cloud processing.
+- Admin checks use public.has_role on the server (user_roles table), never profile fields.
+- Desktop app endpoints live under /api/public/desktop/*; contract documented in docs/desktop-api.md.
